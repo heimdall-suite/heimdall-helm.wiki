@@ -45,7 +45,10 @@ a radio set up for that firmware reads Helm the same way
 
 ## Changing settings from the radio
 
-Not yet. Radio scripts for it are being designed
+Not yet. The firmware side is done and tested over CRSF (GX15) and
+S.Port (X9D); the radio's settings screens are still to write
 ([#76](https://github.com/heimdall-suite/heimdall-helm/issues/76)).
 Until then, use the command line or the
 [configurator](https://github.com/heimdall-suite/heimdall-configurator).
+When they come, a change from the radio is saved the same way as any
+other ([[Settings]]: set, then save).

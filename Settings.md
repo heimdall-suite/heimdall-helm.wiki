@@ -7,6 +7,31 @@ The board itself is the final word: `param list` shows the values, and
 the allowed range is refused, and nothing changes. `<N>` is the output
 number, 0 to 7, counted from 0 ([[Boards]]).
 
+## Set, then save
+
+A change isn't kept until you save it
+([#149](https://github.com/heimdall-suite/heimdall-helm/issues/149)):
+
+- `param set <name> <value>` changes the value on the running board. A
+  live setting takes effect at once; a reboot setting waits for the
+  reboot. Either way it says "not saved yet".
+- `param save` writes every unsaved change to the board's flash.
+- `param revert` drops every unsaved change and reads back the saved
+  values. Live settings snap back at once.
+- `param status` says whether there are unsaved changes, as does the end
+  of `param list`.
+- `reboot` refuses while there are unsaved changes: save or revert
+  first. A power cut loses them.
+
+The changes are one set for the whole board, whoever made them: the
+command line, the configurator or `imu calibrate`. A save from any of
+them saves them all.
+
+The configurator needs an update for this before it connects to this
+firmware again
+([configurator#19](https://github.com/heimdall-suite/heimdall-configurator/issues/19)).
+Until then, use the command line.
+
 ## Receiver and telemetry
 
 | Setting | Default | Allowed | Applies | Meaning |
@@ -47,7 +72,7 @@ Board defaults: see [[Boards]].
 | Setting | Default | Allowed | Applies | Meaning |
 |---|---|---|---|---|
 | `imu.mount` | 0 | 0, 90, 180, 270 | reboot | The board's arrow, clockwise from the bow, in degrees |
-| `imu.calibrated` | 0 | 0, 1 | reboot | Set by `imu calibrate` |
+| `imu.calibrated` | 0 | 0, 1 | reboot | Set by `imu calibrate`; `param save` keeps it |
 | `imu.gyro.x` / `.y` / `.z` | 0 | -20000 to 20000 m°/s | reboot | Gyro bias, set by `imu calibrate` |
 | `imu.level.pitch` / `.roll` | 0 | -3000 to 3000 (1/100 °) | reboot | How the board sits, set by `imu calibrate` |
 | `att.tau` | 5000 ms | 100-60000 | live | How slowly the accelerometer corrects the gyro. Longer: steadier, slower to settle |

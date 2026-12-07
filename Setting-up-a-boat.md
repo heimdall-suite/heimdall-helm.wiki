@@ -6,10 +6,9 @@ Every setting is listed in [[Settings]].
 **Two things about changing settings:**
 - Some settings apply at once (**live**), others only after a restart
   (**reboot**): type `reboot`. `param set` says which.
-- Today a change is saved to the board's flash at once. That is going to
-  change: every change will wait until you save, and a restart without
-  saving brings back the old values
-  ([#76](https://github.com/heimdall-suite/heimdall-helm/issues/76)).
+- A change isn't kept until you type `param save`. `param revert` drops
+  the unsaved changes, and `reboot` refuses until you've done one or
+  the other. See [[Settings]].
 
 > **Rule: never change settings while driving.** Helm doesn't stop you;
 > it's up to you.
@@ -105,9 +104,10 @@ overheat.
 | `imu.mount` | The board's arrow, clockwise from the bow: 0, 90, 180 or 270 degrees. Reboot. Upside down or on edge isn't supported |
 
 Then, with the boat **still and level**, type `imu calibrate`. It takes
-about 2 seconds, saves the gyro bias and how the board sits, and says
+about 2 seconds, sets the gyro bias and how the board sits, and says
 why if it refuses (the boat moved, for example). Check with
-`diag attitude`: pitch and roll near 0 with the boat level.
+`diag attitude`: pitch and roll near 0 with the boat level. Then
+`param save` keeps the calibration.
 
 ## 8. Battery (Nexus-XR)
 
